@@ -1,8 +1,16 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Koreksi LJK</title>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<title>Koreksi LJK</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Layout: satu kolom sempit seperti aplikasi HP; kisi jawaban 4 kolom x 10 baris meniru susunan LJK */
 :root{
   --bg:#f3f5fa; --surface:#ffffff; --fg:#131833; --muted:#5a6283; --line:#dde1ee;
@@ -52,9 +60,8 @@ textarea{resize:vertical;min-height:64px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:6px}
-.cell{border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);padding:5px 6px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 6px;cursor:pointer;font-family:var(--f-mono);text-align:left;min-height:42px}
+.cell{border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);padding:5px 6px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 6px;font-family:var(--f-mono);text-align:left;min-height:42px;cursor:default}
 .cell .n{font-size:11px;color:var(--muted);grid-row:1}
-.cell{cursor:default}
 .cell select{font:600 17px var(--f-mono);justify-self:end;width:100%;min-width:0;padding:4px 2px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--fg);text-align:center;text-align-last:center;cursor:pointer;text-transform:none}
 .cell i{font-style:normal;font-size:10px;grid-column:1/-1;justify-self:end;margin-top:-4px}
 .cell.ok{background:var(--good-soft);border-color:var(--good)}.cell.ok select{color:var(--good);border-color:var(--good)}
@@ -63,12 +70,6 @@ textarea{resize:vertical;min-height:64px}
 .cell.ragu{border-style:dashed;border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-soft)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.essay{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.essay .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.essay .q{font-size:13px;color:var(--muted)}
-.essay .pts{display:flex;align-items:center;gap:6px;flex:none;font-family:var(--f-mono)}
-.essay .pts input{width:64px;text-align:center}
-.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px}
 .item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px}
 .item:first-child{border-top:0;padding-top:0}
 .item .who{flex:1;min-width:0}.item .who b{display:block;overflow-wrap:anywhere}.item .who span{font-size:12px;color:var(--muted)}
@@ -81,7 +82,8 @@ textarea{resize:vertical;min-height:64px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
 .hint{font-size:13px;color:var(--muted);margin:0}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header>
     <div>
@@ -118,7 +120,6 @@ textarea{resize:vertical;min-height:64px}
 
 <script>
 "use strict";
-/* ---------- Konfigurasi bawaan (dari Kunci Jawaban Informatika Kelas VII) ---------- */
 const DEFAULT_KEY = "BCBABCBCAD" + "DBABBAACCA" + "BABBBACCAB" + "DAACBCB*DB";
 const DEFAULT_CFG = {
   judul:"Informatika Kelas VII · SAS 1 · 2025/2026",
@@ -135,8 +136,6 @@ let rekap=store.get(LS_REK,[]);
 let settings=Object.assign({ai:false},store.get(LS_SET,{}));
 let current=null;
 
-/* ---------- Logika penilaian (murni) ---------- */
-const OPTS=["A","B","C","D","-"];
 function gradePG(ans,key){
   let benar=0; const detail=[];
   for(let i=0;i<40;i++){
@@ -153,7 +152,6 @@ function totals(c){
 }
 const fmt=n=>(Math.round(n*10)/10).toString().replace(".",",");
 
-/* ---------- Util DOM ---------- */
 const $=id=>document.getElementById(id);
 function h(tag,props,...kids){
   const el=document.createElement(tag);
@@ -166,17 +164,16 @@ function h(tag,props,...kids){
   return el;
 }
 function toast(msg){
-  const t=h("div",{class:"toast",role:"status",text:msg});document.body.append(t);setTimeout(()=>t.remove(),2600);
+  const t=h("div",{class:"toast",role:"status",text:msg});$("toastHost").append(t);setTimeout(()=>t.remove(),2600);
 }
 function setStatus(txt){
   $("status").hidden=!txt; $("statusText").textContent=txt||"";
 }
-function showErr(txt,retry){
+function showErr(txt,onRetry){
   const b=$("errBox"); b.hidden=!txt; b.replaceChildren(txt||"");
-  if(txt&&retry){b.append(h("div",{style:"margin-top:8px"},h("button",{class:"btn",type:"button",id:"btnRetry",text:"Coba lagi",onclick:retryRead})))}
+  if(txt&&onRetry){b.append(h("div",{style:"margin-top:8px"},h("button",{class:"btn",type:"button",id:"btnRetry",text:"Coba lagi",onclick:onRetry})))}
 }
 
-/* ---------- Tabs ---------- */
 function openTab(name){
   for(const t of ["koreksi","rekap","kunci"]){
     $("p-"+t).hidden=t!==name;
@@ -187,8 +184,6 @@ function openTab(name){
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
 
-/* ---------- Pembaca bulatan (visi komputer, berjalan di HP) ---------- */
-/* Pembaca bulatan LJK klasik (tanpa AI): deteksi kisi 4 blok x 10 baris x 4 pilihan */
 function ljkRead(gray,W,H,only){
   let best=null,fail=null;
   for(const R of (only?[only]:[20,13,28,9])){
@@ -201,7 +196,6 @@ function ljkRead(gray,W,H,only){
 }
 function ljkPass(gray,W,H,R){
   const N=W*H;
-  /* 1. blur 3x3 sederhana */
   const g=new Float32Array(N);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     let s=0,c=0;
@@ -209,7 +203,6 @@ function ljkPass(gray,W,H,R){
       for(let dx=-2;dx<=2;dx++){const xx=x+dx;if(xx<0||xx>=W)continue;s+=gray[yy*W+xx];c++}}
     g[y*W+x]=s/c;
   }
-  /* 2. ambang adaptif (rata-rata blok 41, C=12) lewat integral image */
   const I=new Float64Array((W+1)*(H+1));
   for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){row+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}
   const ink=new Uint8Array(N);
@@ -222,11 +215,9 @@ function ljkPass(gray,W,H,R){
       ink[y*W+x]=g[y*W+x]<mean-Math.max(7,0.065*mean)?1:0;
     }
   }
-  /* 2b. tutup celah kecil pada garis lingkaran (dilasi 3x3) */
   {const d=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!ink[y*W+x])continue;
     for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx>=0&&xx<W)d[yy*W+xx]=1}}}
     ink.set(d)}
-  /* 3. komponen terhubung (8 arah) */
   const lab=new Int32Array(N); let nl=0; const comps=[]; const stack=new Int32Array(N);
   for(let i=0;i<N;i++){
     if(!ink[i]||lab[i])continue;
@@ -246,13 +237,11 @@ function ljkPass(gray,W,H,R){
     }
   }
   if(comps.length<80)return {ok:false,why:"bulatan terlalu sedikit ("+comps.length+")"};
-  /* 4. ukuran bulatan = puncak histogram */
   const hist=new Map(); for(const c of comps){const b=Math.round(c.d/2);hist.set(b,(hist.get(b)||0)+1)}
   let best=0,bc=-1; for(const [b,n] of hist){const s=n+(hist.get(b-1)||0)+(hist.get(b+1)||0);if(s>bc){bc=s;best=b}}
   const D0=best*2; let cs=comps.filter(c=>c.d>D0*0.8&&c.d<D0*1.25);
   if(cs.length<80)return {ok:false,why:"ukuran bulatan tidak seragam"};
   const D=cs.reduce((s,c)=>s+c.d,0)/cs.length;
-  /* 5. graf tetangga kisi */
   const nb=cs.map(()=>[]);
   const lim=D*1.9;
   for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
@@ -262,7 +251,6 @@ function ljkPass(gray,W,H,R){
     if(ay<0.5*ax){nb[i].push([j,dx>0?1:-1,0]);nb[j].push([i,dx>0?-1:1,0])}
     else if(ax<0.5*ay){nb[i].push([j,0,dy>0?1:-1]);nb[j].push([i,0,dy>0?-1:1])}
   }
-  /* 6. komponen graf = blok; beri indeks (a,r) dengan BFS */
   const seen=new Array(cs.length).fill(false), blocks=[];
   for(let s=0;s<cs.length;s++){
     if(seen[s])continue; seen[s]=true; cs[s].a=0;cs[s].r=0; const q=[s],mem=[s];
@@ -272,14 +260,12 @@ function ljkPass(gray,W,H,R){
   if(blocks.length<4)return {ok:false,why:"blok jawaban tidak lengkap ("+blocks.length+")"};
   blocks.sort((a,b)=>b.length-a.length); const four=blocks.slice(0,4).sort((p,q)=>mean(p,"x")-mean(q,"x"));
   function mean(arr,k){return arr.reduce((s,c)=>s+c[k],0)/arr.length}
-  /* 7. homografi tiap blok */
   const cells=[]; let matched=0;
   for(const pts of four){
     const ma=Math.min(...pts.map(p=>p.a)),mr=Math.min(...pts.map(p=>p.r));
     pts.forEach(p=>{p.a-=ma;p.r-=mr});
     let Hm=ransacH(pts,D);
     if(!Hm)return {ok:false,why:"gagal memetakan kisi"};
-    /* beri ulang indeks semua titik lewat pemetaan balik, lalu cocokkan ulang */
     let use2=[];
     for(let it=0;it<2;it++){
       const inv=invH(Hm); const cell=new Map();
@@ -298,7 +284,6 @@ function ljkPass(gray,W,H,R){
     for(let r=0;r<10;r++){const row=[];for(let a=0;a<4;a++){const q=applyH(Hm,a,r);row.push({x:q[0],y:q[1],m:disc(g,W,H,q[0],q[1],D*0.21)})}grid.push(row)}
     cells.push(grid);
   }
-  /* 8. keputusan jawaban */
   const ds=[]; const rowInfo=[];
   for(let b=0;b<4;b++)for(let r=0;r<10;r++){
     const row=cells[b][r]; const mx=Math.max(...row.map(c=>c.m));
@@ -325,11 +310,6 @@ function gapThreshold(v){
   let bg=0,t=30; for(let i=0;i<a.length-1;i++){const g=a[i+1]/a[i]; if(g>bg){bg=g;t=(a[i]+a[i+1])/2}}
   return t;
 }
-function otsu(v){const mx=Math.max(...v),bins=64,h=new Array(bins).fill(0);v.forEach(x=>h[Math.min(bins-1,Math.floor(Math.max(0,x)/(mx||1)*(bins-1)))]++);
-  const tot=v.length;let sum=0;h.forEach((n,i)=>sum+=i*n);let sB=0,wB=0,best=0,th=0;
-  for(let i=0;i<bins;i++){wB+=h[i];if(!wB)continue;const wF=tot-wB;if(!wF)break;sB+=i*h[i];const mB=sB/wB,mF=(sum-sB)/wF,bv=wB*wF*(mB-mF)**2;if(bv>best){best=bv;th=i}}
-  return (th+1)/(bins-1)*(mx||1)}
-/* homografi: (a,r)->(x,y) lewat DLT dengan normalisasi, solusi kuadrat terkecil */
 function fitH(pts){
   const n=pts.length; if(n<4)return null;
   const A=Array.from({length:8},()=>new Array(9).fill(0));
@@ -368,8 +348,6 @@ function ransacH(pts,D){
 }
 function applyH(h,u,v){const w=h[6]*u+h[7]*v+1;return [(h[0]*u+h[1]*v+h[2])/w,(h[3]*u+h[4]*v+h[5])/w]}
 
-
-/* ---------- Foto → AI ---------- */
 $("btnCam").onclick=()=>$("inCam").click();
 $("btnPick").onclick=()=>$("inPick").click();
 $("inCam").onchange=e=>handleFile(e.target.files[0],e.target);
@@ -419,7 +397,8 @@ Jangan menulis penjelasan atau langkah kerja. Balas langsung dengan satu objek J
 {"nama":"","kelas":"","nomor_peserta":"","jawaban":"tepat 40 karakter berurutan nomor 1 sampai 40, tiap karakter salah satu dari A B C D - X, tanpa spasi, contoh BCBA-DCB...","ragu":[nomor,...]}`;
 
 async function getSample(){
-  const sample=await claude.use("sample");
+  if(!window.claude||typeof window.claude.use!=="function")throw {code:"unavailable"};
+  const sample=await window.claude.use("sample");
   if(!sample)throw {code:"unavailable"};
   return sample;
 }
@@ -431,7 +410,7 @@ function errCopy(e){
     case "session_expired":t="Sesi Claude berakhir. Masuk lagi ke Claude, lalu buka halaman ini.";break;
     case "rate_limited":t=e.reason==="usage_limit"?"Jatah pemakaian Claude Anda habis untuk sementara. Coba lagi nanti.":"Terlalu banyak permintaan sekaligus. Tunggu sebentar lalu ketuk Coba lagi.";break;
     case "image_rejected":t="Foto ditolak (terlalu besar atau formatnya tidak dikenali). Ambil foto ulang.";break;
-    case "images_unavailable":case "capability_disabled":case "capability_removed":case "unavailable":t="Fitur membaca foto tidak tersedia di tampilan ini. Buka halaman dari aplikasi Claude atau browser yang sudah masuk akun Claude.";break;
+    case "images_unavailable":case "capability_disabled":case "capability_removed":case "unavailable":t="Fitur membaca foto AI tidak tersedia di tampilan ini. Pembacaan bulatan tetap berjalan tanpa AI.";break;
     case "invalid_json":case "empty_completion":t="AI membalas dengan format yang tidak lengkap. Ketuk Coba lagi, foto tidak perlu diambil ulang.";break;
     case "refused":t="AI menolak membaca foto ini. Pastikan yang difoto hanya LJK, lalu ambil ulang.";break;
     case "upstream_error":t="Koneksi ke Claude terputus di tengah jalan. Periksa sinyal, lalu ketuk Coba lagi.";break;
@@ -441,7 +420,7 @@ function errCopy(e){
   return t+(c?` (kode: ${c})`:"");
 }
 function canRetry(e){return !!e&&["invalid_json","empty_completion","upstream_error","rate_limited","refused"].includes(e.code)&&!(e.reason==="usage_limit")}
-let busy=false, lastBlob=null, lastBmp=null;
+let busy=false, lastBlob=null;
 async function runRead(blob,tier){
   const sample=await getSample();
   const lim=await sample.limits();
@@ -483,11 +462,12 @@ async function handleFile(file,input){
   if(!file||busy)return;
   busy=true; showErr(""); current=null; renderResult();
   $("btnCam").disabled=$("btnPick").disabled=true;
+  let bmp=null;
   try{
     setStatus("Menyiapkan foto…");
-    const bmp=await loadBitmap(file); lastBmp=bmp; lastBlob=null;
+    bmp=await loadBitmap(file); lastBlob=null;
     let idP=null;
-    if(settings.ai){
+    if(settings.ai&&window.claude&&typeof window.claude.use==="function"){
       const aiC=drawTo(bmp,1200,"grayscale(1) contrast(1.3)");
       lastBlob=await new Promise(res=>aiC.toBlob(res,"image/jpeg",0.85));
       idP=readIdentity(lastBlob).catch(e=>({__err:e}));
@@ -518,31 +498,14 @@ async function handleFile(file,input){
       renderResult();
     }
   }catch(e){
-    showErr(errCopy(e),canRetry(e)&&!!lastBlob);
+    showErr(errCopy(e),canRetry(e)&&!!lastBlob?()=>readAndShow(lastBlob):null);
   }finally{
+    if(bmp&&typeof bmp.close==="function")bmp.close();
     setStatus(""); busy=false; $("btnCam").disabled=$("btnPick").disabled=false;
     if(input)input.value="";
   }
 }
-async function retryRead(){
-  if(busy||!lastBlob)return;
-  busy=true; showErr(""); $("btnCam").disabled=$("btnPick").disabled=true;
-  try{await readAndShow(lastBlob)}catch(e){showErr(errCopy(e),canRetry(e))}
-  setStatus(""); busy=false; $("btnCam").disabled=$("btnPick").disabled=false;
-}
-async function rereadPrecise(){
-  if(busy||!lastBlob||!current)return;
-  busy=true; showErr(""); $("btnReread").disabled=true; setStatus("AI membaca sebagai pembanding…");
-  try{
-    const {ans}=await runRead(lastBlob,"complex");
-    const diff=[];ans.forEach((a,i)=>{if(a!==current.ans[i]){diff.push(i+1);if(!current.ragu.includes(i+1))current.ragu.push(i+1)}});
-    current.checked=true; renderResult();
-    toast(diff.length?`${diff.length} nomor berbeda dari AI, ditandai kuning (periksa: ${diff.join(", ")})`:"AI setuju dengan hasil pembacaan");
-  }catch(e){showErr(errCopy(e),canRetry(e));if($("btnReread"))$("btnReread").disabled=false}
-  setStatus(""); busy=false;
-}
 
-/* ---------- Tampilan hasil ---------- */
 function renderResult(){
   const box=$("result"); box.replaceChildren();
   if(!current)return;
@@ -551,7 +514,6 @@ function renderResult(){
 
   if(c.demo)box.append(h("div",{class:"banner",text:"Contoh tampilan hasil dengan data rekaan. Tekan Foto LJK untuk memulai koreksi sungguhan."}));
 
-  /* Identitas */
   const idc=h("div",{class:"card"},
     h("h2",{text:"Identitas siswa"}),
     h("div",{class:"row"},
@@ -560,18 +522,16 @@ function renderResult(){
       field("No. peserta",c.nomor,v=>{c.nomor=v})));
   box.append(idc);
 
-  /* Nilai */
   const sc=h("div",{class:"card"},
     h("div",{class:"score"},
       h("div",{class:"big mono",id:"akhir",text:fmt(T.akhir)}),
       h("div",{},h("h2",{text:"Nilai pilihan ganda"}),h("p",{class:"sub",text:"Essay dinilai guru secara manual"}))),
     h("div",{class:"chips"},
-      h("span",{class:"chip",id:"chipPG",text:`Benar ${T.pg.benar} · Salah ${40-T.pg.benar-kosong-ganda>0?40-T.pg.benar-kosong-ganda:0}`}),
+      h("span",{class:"chip",id:"chipPG",text:`Benar ${T.pg.benar} · Salah ${Math.max(0,40-T.pg.benar-kosong-ganda)}`}),
       kosong?h("span",{class:"chip",text:`${kosong} kosong`}):null,
       ganda?h("span",{class:"chip",text:`${ganda} dobel`}):null));
   box.append(sc);
 
-  /* Kisi PG */
   const grid=h("div",{class:"grid",id:"grid"});
   const gc=h("div",{class:"card"},
     h("h2",{text:"Pilihan ganda"}),
@@ -581,13 +541,10 @@ function renderResult(){
       h("span",{},h("i",{class:"dot",style:"background:var(--bad)"}),"salah (kunci di bawah huruf)"),
       h("span",{},h("i",{class:"dot",style:"background:var(--accent)"}),"nomor dibatalkan, semua benar")),
     grid,
-    (!c.demo&&c.src==="cv"&&!c.checked&&lastBlob)?h("button",{class:"btn",type:"button",id:"btnReread",text:"Cek silang dengan AI",onclick:rereadPrecise}):null,
-    (c.src==="cv"&&c.ragu.length>8)?h("div",{class:"banner",text:"Banyak nomor yang meragukan. Coba foto ulang dengan cahaya lebih merata dan kertas rata."}):null,
     cfg.key[37]==="*"?h("div",{class:"note",text:"Nomor 38 tidak punya pilihan yang tepat, jadi semua siswa mendapat poin. Ubah di menu Kunci bila perlu."}):null);
   box.append(gc);
   drawGrid();
 
-  /* Simpan */
   box.append(h("div",{class:"row"},
     h("button",{class:"btn primary big",type:"button",id:"btnSave",text:c.saved?"Sudah tersimpan":"Simpan ke rekap",disabled:c.saved||c.demo,onclick:saveCurrent}),
     h("button",{class:"btn big",type:"button",text:"Koreksi LJK berikutnya",onclick:()=>{current=null;$("preview").hidden=true;showErr("");renderResult();$("btnCam").click()}})));
@@ -628,7 +585,6 @@ function saveCurrent(){
 }
 function updateCount(){$("rekapCount").textContent=rekap.length?`(${rekap.length})`:""}
 
-/* ---------- Google Sheets (lewat konektor Google Sheets) ---------- */
 const SERVER="Google Sheets", LS_SH="koreksiljk.sheet.v1";
 let sheet=Object.assign({id:"",title:"",tab:"",auto:true},store.get(LS_SH,{}));
 let sheetMsg="",sheetBusy=false;
@@ -639,7 +595,8 @@ function parseSheetId(v){
 }
 const rangeOf=(tab,a)=>`'${String(tab).replace(/'/g,"''")}'!${a}`;
 async function sheetsCall(tool,input){
-  const mcp=await claude.use("mcp");
+  if(!window.claude||typeof window.claude.use!=="function")throw {code:"capability_disabled"};
+  const mcp=await window.claude.use("mcp");
   if(!mcp)throw {code:"capability_disabled"};
   const r=await mcp.callTool(SERVER,tool,input,{cache:false});
   return r.payload!==undefined?r.payload:r;
@@ -650,7 +607,7 @@ function sheetErr(e){
     case "server_not_connected":case "selection_required":return "Google Sheets belum terhubung. Tambahkan konektor Google Sheets di claude.ai (Pengaturan, Konektor), lalu muat ulang halaman ini.";
     case "not_in_manifest":case "approval_required":case "not_granted":return "Izin akses Google Sheets belum diberikan untuk halaman ini. Ketuk tombol lagi dan pilih Izinkan.";
     case "blocked_by_policy":return "Organisasi Anda memblokir akses ke Google Sheets.";
-    case "capability_disabled":case "capability_removed":return "Akses Google Sheets tidak tersedia di tampilan ini. Buka halaman dari aplikasi Claude.";
+    case "capability_disabled":case "capability_removed":return "Konektor Google Sheets tidak tersedia di tampilan ini. Gunakan tombol Salin untuk Google Sheets atau Unduh CSV.";
     case "tool_error":return "Google Sheets menolak permintaan. Pastikan link benar, akun Anda punya akses edit, dan nama tab sesuai."+(e.message?" ("+String(e.message).slice(0,120)+")":"");
     case "server_unavailable":case "upstream_error":return "Google Sheets sedang tidak menjawab. Ketuk tombol lagi beberapa saat lagi; cek isi sheet dulu agar baris tidak dobel.";
     default:return "Gagal terhubung ke Google Sheets.";
@@ -700,7 +657,7 @@ function sheetCard(){
   }else{
     const link=h("input",{type:"text",id:"shLink",placeholder:"https://docs.google.com/spreadsheets/d/…",inputmode:"url"});
     const tab=h("input",{type:"text",id:"shTab",placeholder:"Kosongkan untuk tab pertama",value:sheet.tab});
-    card.append(h("p",{class:"hint",text:"Buat spreadsheet kosong di Google Sheets, salin link-nya ke sini. Judul kolom dan jawaban 1 sampai 40 tiap siswa akan ditulis otomatis."}),
+    card.append(h("p",{class:"hint",text:"Jika menjalankan di lingkungan dengan konektor Google Sheets, tempel link spreadsheet di sini. Bila di browser biasa, gunakan tombol Salin untuk Google Sheets atau Unduh CSV di bawah."}),
       h("label",{class:"f"},"Link Google Sheets",link),h("label",{class:"f"},"Nama tab (opsional)",tab),
       h("button",{class:"btn primary",type:"button",id:"btnConnect",disabled:sheetBusy,text:"Sambungkan",onclick:()=>connectSheet(link.value,tab.value)}));
   }
@@ -708,7 +665,6 @@ function sheetCard(){
   return card;
 }
 
-/* ---------- Rekap ---------- */
 function csvCell(v){v=String(v??"");return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 const HEAD=["Waktu","Nama","Kelas","No Peserta","PG Benar","Nilai PG",...Array.from({length:40},(_,i)=>String(i+1))];
 function rowValues(r,text){
@@ -721,20 +677,30 @@ async function copySheets(){
   try{await navigator.clipboard.writeText(buildTSV());toast("Tersalin. Buka Google Sheets, pilih sel A1, lalu tempel.")}
   catch(e){const t=h("textarea",{value:buildTSV(),readonly:true,"aria-label":"Data untuk ditempel"});$("tsvHost").replaceChildren(t);t.select();toast("Salin teks di kotak lalu tempel ke Google Sheets.")}
 }
+function downloadCSVFallback(){
+  const blob=new Blob([buildCSV()],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=h("a",{href:url,download:"rekap-nilai-informatika-7.csv"});
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("File CSV diunduh.");
+}
 async function exportCSV(){
   try{
-    const dl=await claude.use("downloads");
-    if(!dl)throw 0;
-    await dl.save({filename:"rekap-nilai-informatika-7.csv",data:buildCSV()});
+    if(window.claude&&typeof window.claude.use==="function"){
+      const dl=await window.claude.use("downloads");
+      if(dl){await dl.save({filename:"rekap-nilai-informatika-7.csv",data:buildCSV()});return}
+    }
+    downloadCSVFallback();
   }catch(e){
     if(e&&e.code==="declined")return;
-    try{await navigator.clipboard.writeText(buildCSV());toast("CSV disalin. Tempel ke Excel atau Sheets.")}catch(_){toast("Unduhan tidak tersedia di tampilan ini.")}
+    downloadCSVFallback();
   }
 }
 function renderRekap(){
   const p=$("p-rekap"); p.replaceChildren(); p.append(sheetCard());
   if(!rekap.length){
-    p.append(h("div",{class:"card"},h("h2",{text:"Belum ada hasil"}),h("p",{class:"hint",text:"Koreksi LJK lalu tekan Simpan ke rekap. Hasil tersimpan di browser HP ini. Sambungkan Google Sheets di atas, atau salin dan unduh CSV sebagai cadangan."})));
+    p.append(h("div",{class:"card"},h("h2",{text:"Belum ada hasil"}),h("p",{class:"hint",text:"Koreksi LJK lalu tekan Simpan ke rekap. Hasil tersimpan di browser HP ini. Salin atau unduh CSV sebagai cadangan."})));
     return;
   }
   const vals=rekap.map(r=>r.akhir), avg=vals.reduce((a,b)=>a+b,0)/vals.length;
@@ -764,7 +730,6 @@ function renderRekap(){
 }
 function stat(l,v){return h("div",{class:"stat"},h("span",{text:l}),h("b",{text:String(v)}))}
 
-/* ---------- Kunci ---------- */
 function renderKunci(){
   const p=$("p-kunci"); p.replaceChildren();
   const kg=h("div",{class:"keygrid"});
@@ -778,17 +743,16 @@ function renderKunci(){
     h("p",{class:"hint",text:"Terisi dari Kunci Jawaban Informatika Kelas VII. Pilih Semua untuk soal yang dibatalkan (nomor 38: tidak ada opsi yang tepat)."}),kg));
 
   const ai=h("input",{type:"checkbox",id:"useAI"});ai.checked=!!settings.ai;
-  ai.addEventListener("change",()=>{settings.ai=ai.checked;store.set(LS_SET,settings);toast(ai.checked?"AI aktif untuk nama dan cek silang":"AI dimatikan")});
+  ai.addEventListener("change",()=>{settings.ai=ai.checked;store.set(LS_SET,settings);toast(ai.checked?"AI aktif bila tersedia":"AI dimatikan")});
   p.append(h("div",{class:"card"},h("h2",{text:"Pembacaan dengan AI"}),
-    h("p",{class:"hint",text:"Jawaban pilihan ganda selalu dibaca tanpa AI. Bila diaktifkan, AI membantu membaca nama, kelas, dan nomor peserta, menyediakan tombol Cek silang, dan menjadi cadangan bila bulatan tidak terdeteksi. Ini memakai jatah pemakaian Claude Anda."}),
-    h("label",{class:"f",style:"flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg)"},ai,"Gunakan AI (nama dan cek silang)")));
+    h("p",{class:"hint",text:"Jawaban pilihan ganda selalu dibaca tanpa AI. Fitur AI hanya aktif bila dijalankan di lingkungan yang mendukung API Claude."}),
+    h("label",{class:"f",style:"flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg)"},ai,"Gunakan AI (bila tersedia)")));
   p.append(h("div",{class:"card"},
     h("button",{class:"btn danger",type:"button",id:"btnReset",text:"Kembalikan ke kunci bawaan",onclick:e=>{
       const b=e.currentTarget; if(b.dataset.arm){cfg=JSON.parse(JSON.stringify(DEFAULT_CFG));persist();renderKunci();toast("Kunci dikembalikan")}else{b.dataset.arm=1;b.textContent="Ketuk lagi untuk mengembalikan";setTimeout(()=>{b.dataset.arm="";b.textContent="Kembalikan ke kunci bawaan"},3000)}}})));
 }
 function persist(){store.set(LS_CFG,cfg)}
 
-/* ---------- Contoh awal (data rekaan) ---------- */
 function loadDemo(){
   current={nama:"Contoh Siswa",kelas:"7.5",nomor:"00-00-000",mapel:"TIK",tanggal:"",
     ans:"BCBCBDAAAD DAABBAADAA DDCBBACACD CABCDDCBDB".replace(/ /g,"").split(""),ragu:[18,27],
@@ -797,5 +761,5 @@ function loadDemo(){
 }
 updateCount(); loadDemo();
 </script>
-
-</body></html>
+</body>
+</html>
